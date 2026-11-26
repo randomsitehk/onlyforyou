@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>給最特別的你 · 星空樹洞繪本</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Rounded & Storybook Traditional Chinese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- Tone.js for gentle starry music box chimes (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    /* Picture-Book (繪本) Custom Styles & Animations */
+    :root {
+      --navy-deep: #0B132B;
+      --navy-mid: #1C2541;
+      --navy-soft: #273459;
+      --gold-warm: #FFD166;
+      --amber-glow: #F4A261;
+      --cream-paper: #FFFDF7;
+      --cream-border: #E8DEC8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #060B19;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      color: #F8F9FA;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    /* iPhone App Frame */
+    .iphone-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #0B132B 0%, #15203E 55%, #1C2541 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Subtle Storybook Paper Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    /* Hand-drawn Storybook Card Style */
+    .storybook-card {
+      background: rgba(255, 253, 247, 0.96);
+      color: #2B2D42;
+      border: 2.5px solid #F4A261;
+      border-radius: 26px 22px 28px 24px / 24px 28px 22px 26px;
+      box-shadow: 0 10px 28px rgba(5, 10, 24, 0.45), inset 0 0 0 3px rgba(244, 162, 97, 0.18);
+      position: relative;
+    }
+
+    .storybook-card-dark {
+      background: rgba(28, 37, 65, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 209, 102, 0.35);
+      border-radius: 26px 22px 28px 24px / 24px 28px 22px 26px;
+      box-shadow: 0 10px 30px rgba(4, 8, 20, 0.45);
+    }
+
+    /* Soft Hand-drawn Button */
+    .btn-storybook {
+      border-radius: 20px 18px 22px 19px / 19px 22px 18px 20px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .btn-storybook:active {
+      transform: scale(0.95);
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.45)); }
+      50% { filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.85)); }
+    }
+    .animate-glow {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Paper Fly into Tree Animation */
+    @keyframes flyToTree {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+      45% {
+        opacity: 0.95;
+        transform: translateY(-95px) scale(0.65) rotate(-8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-195px) scale(0.15) rotate(14deg);
+      }
+    }
+    .paper-flying {
+      animation: flyToTree 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Tab Fade Transition */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-panel {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Gacha Shake Animation */
+    @keyframes gachaShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg) scale(1.03); }
+      40% { transform: rotate(7deg) scale(1.03); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+    .animate-shake {
+      animation: gachaShake 0.55s ease-in-out;
+    }
+
+    /* Custom Scrollbar Hide for Horizontal Planet Selector */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+
+  <div class="iphone-container" id="appContainer">
+    <!-- Background Twinkling Stars & Shooting Star Canvas -->
+    <canvas id="starfieldCanvas" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-full pointer-events-none z-0"></canvas>
+
+    <!-- Particle Effects Canvas (Smoke & Floating Hearts for Tree Hole) -->
+    <canvas id="particleCanvas" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-full pointer-events-none z-30"></canvas>
+
+    <!-- Header Section -->
+    <header class="relative z-10 px-5 pt-5 pb-2 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-amber-300 text-sm">✦</span>
+          <span class="text-xs tracking-widest text-amber-200/80 font-medium">專屬你的深夜繪本</span>
+        </div>
+        <h1 class="text-lg font-bold text-amber-50 tracking-wide mt-0.5">
+          給最特別的你 · 今晚星空只為你閃爍
+        </h1>
+      </div>
+
+      <!-- Ambient Starry Music Box Toggle -->
+      <button
+        id="musicToggleBtn"
+        type="button"
+        aria-label="切換星空音樂盒"
+        class="btn-storybook flex items-center gap-1.5 px-3 py-2 bg-slate-800/80 border border-amber-300/40 text-amber-200 text-xs font-medium shadow-md"
+      >
+        <span id="musicIcon" class="text-base">🎵</span>
+        <span id="musicLabel">音樂盒</span>
+      </button>
+    </header>
+
+    <!-- Tap Sky Hint -->
+    <div class="relative z-10 px-5 pb-2 flex items-center justify-between text-[11px] text-indigo-200/70">
+      <span>✨ 輕點夜空可以許願召喚流星雨</span>
+      <span id="wishCounter" class="text-amber-300/80">流星：0 顆</span>
+    </div>
+
+    <!-- Main Content Viewport -->
+    <main class="relative z-10 flex-1 px-4 pb-28 overflow-y-auto">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: 星際樹洞 (The Starlight Tree Hole)              -->
+      <!-- ========================================================= -->
+      <section id="tab-tree" class="tab-panel space-y-4">
+        <!-- Illustrated Glowing Storybook Tree Card -->
+        <div class="storybook-card-dark p-4 text-center relative overflow-hidden">
+          <!-- Soft Moon & Nebula Glow -->
+          <div class="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-amber-300/10 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-8 -left-8 w-36 h-36 rounded-full bg-indigo-400/15 blur-2xl pointer-events-none"></div>
+
+          <!-- Custom Hand-drawn Style SVG Glowing Tree -->
+          <div id="treeGraphicWrapper" class="relative mx-auto w-56 h-48 flex items-center justify-center animate-float">
+            <svg viewBox="0 0 240 210" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="canopyGlow" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#3B5998" stop-opacity="0.95"/>
+                  <stop offset="65%" stop-color="#1E3264" stop-opacity="0.98"/>
+                  <stop offset="100%" stop-color="#121E42" stop-opacity="1"/>
+                </radialGradient>
+                <radialGradient id="hollowLight" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF3B0"/>
+                  <stop offset="55%" stop-color="#FFD166"/>
+                  <stop offset="100%" stop-color="#F4A261" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softStarGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+
+              <!-- Ground Hill -->
+              <path d="M25 188 Q120 162 215 188 Q170 202 120 202 Q70 202 25 188 Z" fill="#162244" stroke="#F4A261" stroke-width="1.2" stroke-opacity="0.4"/>
+
+              <!-- Tree Trunk & Roots -->
+              <path d="M98 184 C102 155, 104 130, 96 105 L144 105 C136 130, 138 155, 142 184 C130 189, 110 189, 98 184 Z" fill="#4A3525" stroke="#D4A373" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Trunk Bark Lines -->
+              <path d="M107 175 Q110 155 106 135" stroke="#8C6239" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M133 175 Q130 155 134 135" stroke="#8C6239" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Glowing Tree Hollow (樹洞口) -->
+              <ellipse cx="120" cy="148" rx="14" ry="20" fill="#2A1B12" stroke="#FFD166" stroke-width="2"/>
+              <ellipse cx="120" cy="148" rx="11" ry="16" fill="url(#hollowLight)" class="animate-glow"/>
+
+              <!-- Storybook Layered Canopy Clouds -->
+              <circle cx="80" cy="92" r="34" fill="url(#canopyGlow)" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.55"/>
+              <circle cx="160" cy="92" r="34" fill="url(#canopyGlow)" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.55"/>
+              <circle cx="95" cy="58" r="36" fill="url(#canopyGlow)" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.55"/>
+              <circle cx="145" cy="58" r="36" fill="url(#canopyGlow)" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.55"/>
+              <circle cx="120" cy="76" r="44" fill="url(#canopyGlow)" stroke="#FFD166" stroke-width="1.8" stroke-opacity="0.75"/>
+
+              <!-- Hanging Star Fruits & Lanterns on the Tree -->
+              <g filter="url(#softStarGlow)">
+                <line x1="74" y1="108" x2="74" y2="122" stroke="#FFD166" stroke-width="1.2"/>
+                <circle cx="74" cy="125" r="4.5" fill="#FFD166"/>
+
+                <line x1="166" y1="106" x2="166" y2="124" stroke="#FFD166" stroke-width="1.2"/>
+                <polygon points="166,120 168,125 173,125 169,128 170,133 166,130 162,133 163,128 159,125 164,125" fill="#FFF3B0"/>
+
+                <!-- Canopy Sparkles -->
+                <circle cx="102" cy="52" r="2.5" fill="#FFD166"/>
+                <circle cx="138" cy="48" r="2" fill="#FFF3B0"/>
+                <circle cx="120" cy="72" r="3" fill="#FFD166"/>
+                <circle cx="84" cy="84" r="2" fill="#F4A261"/>
+                <circle cx="152" cy="82" r="2.2" fill="#FFD166"/>
+              </g>
+
+              <!-- Cute Little Star Spirit Peeking Beside Trunk -->
+              <g transform="translate(152, 165)">
+                <path d="M10 0 L13 7 L20 7 L14 11 L16 18 L10 14 L4 18 L6 11 L0 7 L7 7 Z" fill="#FFD166" stroke="#F4A261" stroke-width="1"/>
+                <circle cx="8.5" cy="9" r="1" fill="#1C2541"/>
+                <circle cx="11.5" cy="9" r="1" fill="#1C2541"/>
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="text-base font-bold text-amber-200 mt-1">星際心事樹洞</h2>
+          <p class="text-xs text-indigo-100/85 leading-relaxed mt-1 px-2">
+            唔開心、攰喇、或者有咩講唔出口嘅煩惱，都可以寫低交畀樹洞。<br/>
+            樹洞會幫你將煩惱<span class="text-amber-300 font-semibold">化做輕煙飄走</span>，再變出暖笠笠嘅心心送返畀你。
+          </p>
+        </div>
+
+        <!-- Worry Input Storybook Paper Card -->
+        <div class="storybook-card p-4 relative" id="worryFormCard">
+          <!-- Flying Paper Clone Element (Hidden until submit) -->
+          <div id="flyingPaper" class="hidden pointer-events-none absolute inset-x-6 top-4 bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 shadow-xl z-20 text-xs text-slate-700 font-medium">
+            <div class="flex items-center gap-1.5 text-amber-600 font-bold mb-1">
+              <span>✉️</span> <span>正在飛向星際樹洞...</span>
+            </div>
+            <p id="flyingPaperText" class="line-clamp-2 italic text-slate-600"></p>
+          </div>
+
+          <label for="worryInput" class="block text-sm font-bold text-slate-800 mb-1.5 flex items-center justify-between">
+            <span>📝 寫低你而家嘅心情或煩惱：</span>
+            <span class="text-[11px] font-normal text-slate-500">只有宇宙同我知</span>
+          </label>
+
+          <textarea
+            id="worryInput"
+            rows="3"
+            maxlength="220"
+            placeholder="例如：今日覺得好大壓力、有少少攰、或者唔知點解心情低落..."
+            class="w-full rounded-2xl bg-amber-50/70 border-2 border-amber-200/90 focus:border-amber-500 focus:outline-none p-3 text-sm text-slate-800 placeholder-slate-400 resize-none leading-relaxed"
+          ></textarea>
+
+          <div class="flex items-center justify-between mt-3 gap-2">
+            <button
+              type="button"
+              id="quickMoodBtn"
+              class="btn-storybook px-3 py-2.5 bg-amber-100/80 hover:bg-amber-200/70 text-amber-900 text-xs font-bold border border-amber-300"
+            >
+              💭 唔知點講好
+            </button>
+
+            <button
+              type="button"
+              id="submitWorryBtn"
+              class="btn-storybook flex-1 py-2.5 px-4 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 font-bold text-sm shadow-md flex items-center justify-center gap-1.5"
+            >
+              <span>✨ 將心事交畀樹洞</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Warm Tree Feedback Card (Appears after submitting) -->
+        <div id="treeReplyCard" class="hidden storybook-card p-4 border-amber-400 bg-gradient-to-br from-[#FFFDF7] to-[#FFF4DC] shadow-xl">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-200/80 border border-amber-400 flex items-center justify-center text-xl shrink-0">
+              🌳
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-700 tracking-wide">樹洞嘅專屬回信</span>
+                <span class="text-[11px] text-rose-500 font-semibold">煩惱已化煙 💨❤️</span>
+              </div>
+              <!-- Echoed summary of what he shared -->
+              <div id="userEchoBox" class="mt-2 px-3 py-2 rounded-xl bg-amber-100/70 border border-amber-300/70 text-xs text-slate-600 italic">
+                「<span id="userEchoText"></span>」
+              </div>
+              <!-- Tailored empathetic response -->
+              <div id="treeReplyText" class="text-sm text-slate-800 leading-relaxed mt-2.5 font-medium space-y-2"></div>
+              <div class="mt-3 pt-2.5 border-t border-amber-200/80 flex items-center justify-between text-xs text-slate-500">
+                <button type="button" id="saveReplyBtn" class="text-rose-600 font-bold flex items-center gap-1">
+                  <span id="saveReplyIcon">🤍</span> <span id="saveReplyText">收藏呢封信</span>
+                </button>
+                <button type="button" id="anotherWorryBtn" class="text-amber-700 font-bold underline">繼續同樹洞傾計</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Warm Letters Drawer (Shows if user saves replies) -->
+        <div id="savedLettersSection" class="hidden storybook-card-dark p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-200">💌 已收藏嘅樹洞回信</span>
+            <span id="savedCountBadge" class="text-[11px] text-indigo-200/70">0 封</span>
+          </div>
+          <div id="savedLettersList" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: 港式冷笑話扭蛋機 (HK Joke Gacha - 50 Authentic) -->
+      <!-- ========================================================= -->
+      <section id="tab-jokes" class="tab-panel hidden space-y-4">
+        <div class="storybook-card-dark p-4 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-2">
+            <span>🛸 銀河系笑話補給站 · 全 50 款正宗港式爛Gag</span>
+          </div>
+          <h2 class="text-base font-bold text-amber-100">港式爛 Gag 扭蛋機</h2>
+          <p class="text-xs text-indigo-100/80 mt-1">
+            精選 50 個地道食字、無厘頭同冷知識爛 Gag，每次抽都唔會重複！
+          </p>
+          <!-- Progress Bar -->
+          <div class="mt-3 px-2">
+            <div class="flex justify-between text-[11px] text-amber-200/90 mb-1">
+              <span>扭蛋收集進度</span>
+              <span id="jokeProgressText">已解鎖 1 / 50 個</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-amber-300/20">
+              <div id="jokeProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-400 transition-all duration-300" style="width: 2%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gacha Capsule Machine Visual & Joke Card -->
+        <div id="jokeCardContainer" class="storybook-card p-5 text-center space-y-4">
+          <!-- Cute Capsule Badge -->
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span id="jokeCategoryBadge" class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold">
+              #經典食字Gag
+            </span>
+            <span id="jokeNumberBadge" class="font-medium">扭蛋 #01 / 50</span>
+          </div>
+
+          <!-- Question / Setup -->
+          <div class="py-3 px-2 min-h-[96px] flex flex-col items-center justify-center">
+            <div class="text-3xl mb-2" id="jokeEmoji">🤔</div>
+            <p id="jokeSetup" class="text-base font-bold text-slate-800 leading-relaxed">
+              撳下面粒掣，扭一粒港式冷笑話出嚟啦！
+            </p>
+          </div>
+
+          <!-- Punchline Box (Tap to Reveal) -->
+          <div id="punchlineBox" class="rounded-2xl bg-amber-100/80 border-2 border-dashed border-amber-400 p-3.5 transition-all">
+            <button
+              type="button"
+              id="revealPunchlineBtn"
+              class="w-full py-1 text-sm font-bold text-amber-800 flex items-center justify-center gap-1.5"
+            >
+              <span>👀 揭曉答案（估下先！）</span>
+            </button>
+            <div id="punchlineContent" class="hidden space-y-1">
+              <p id="jokePunchline" class="text-base font-extrabold text-rose-600 leading-snug"></p>
+              <p id="jokeReaction" class="text-xs text-slate-600 pt-1"></p>
+            </div>
+          </div>
+
+          <!-- Draw Next Joke Button -->
+          <button
+            type="button"
+            id="drawJokeBtn"
+            class="btn-storybook w-full py-3.5 px-5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-slate-900 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2"
+          >
+            <span class="text-lg">🔮</span>
+            <span>抽下一個港式爛 Gag</span>
+          </button>
+        </div>
+
+        <!-- Fun Trivia Footer -->
+        <div class="storybook-card-dark p-3.5 flex items-center gap-3">
+          <span class="text-2xl">🧊</span>
+          <p class="text-xs text-indigo-100/90 leading-relaxed">
+            溫馨提示：港式爛 Gag 威力強大，如果覺得冷氣突然凍咗幾度，純屬正常現象！
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: 宇宙漫遊小故事 (Real Astronomy & Alien Lore)   -->
+      <!-- ========================================================= -->
+      <section id="tab-cosmos" class="tab-panel hidden space-y-4">
+        <div class="storybook-card-dark p-4 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-400/20 border border-indigo-300/30 text-indigo-200 text-xs font-medium mb-1.5">
+            <span>🔭 真實天文檔案 · 宇宙與外星之謎</span>
+          </div>
+          <h2 class="text-base font-bold text-amber-100">給天文迷嘅宇宙真實奇觀</h2>
+          <p class="text-xs text-indigo-100/80 mt-1">
+            橫滑揀選唔同星球與星際檔案，探索真實發生過嘅太空探索與外星訊號之謎！
+          </p>
+
+          <!-- Interactive Planet Selector Orbs -->
+          <div id="planetSelector" class="flex items-center justify-start gap-2 mt-4 px-1 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Storybook Page Card for Selected Planet -->
+        <article id="planetStoryCard" class="storybook-card p-5 space-y-3.5 relative overflow-hidden">
+          <!-- Top Planet Header -->
+          <div class="flex items-center justify-between border-b border-amber-200 pb-3">
+            <div>
+              <span id="planetDistance" class="text-[11px] font-bold text-indigo-600 tracking-wider uppercase">
+                距離地球 4.2 光年
+              </span>
+              <h3 id="planetTitle" class="text-lg font-extrabold text-slate-900 mt-0.5">
+                收集眼淚嘅玻璃星
+              </h3>
+            </div>
+            <span id="planetTag" class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold">
+              第 1 章
+            </span>
+          </div>
+
+          <!-- Custom Hand-Drawn Planet Illustration Container -->
+          <div id="planetIllustration" class="w-full h-40 rounded-2xl bg-gradient-to-b from-[#0B132B] to-[#1E2D5A] border-2 border-amber-300/70 flex items-center justify-center relative overflow-hidden shadow-inner">
+            <!-- SVG injected dynamically per planet -->
+          </div>
+
+          <!-- Poetic Sci-Fi Story Body -->
+          <div id="planetStoryBody" class="space-y-2.5 text-sm text-slate-700 leading-relaxed font-medium">
+            <!-- Paragraphs injected dynamically -->
+          </div>
+
+          <!-- Alien Postcard Footnote -->
+          <div class="rounded-2xl bg-indigo-50/90 border border-indigo-200 p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0" id="alienAvatar">👽</span>
+            <p id="alienQuote" class="text-xs text-indigo-900 font-bold leading-relaxed"></p>
+          </div>
+
+          <!-- Next / Prev Planet Navigation -->
+          <div class="flex items-center justify-between pt-1 gap-3">
+            <button
+              type="button"
+              id="prevPlanetBtn"
+              class="btn-storybook flex-1 py-2.5 bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold"
+            >
+              ← 上一粒星球
+            </button>
+            <button
+              type="button"
+              id="nextPlanetBtn"
+              class="btn-storybook flex-1 py-2.5 bg-indigo-900 text-amber-200 text-xs font-bold shadow"
+            >
+              下一粒星球 →
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Storybook Navigation Bar (iPhone Thumb-Friendly) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-4 pb-4 pt-2 bg-gradient-to-t from-[#070D1F] via-[#0B132B]/95 to-transparent">
+      <div class="bg-[#1C2541]/95 backdrop-blur-md border-2 border-amber-300/35 rounded-3xl p-1.5 grid grid-cols-3 gap-1.5 shadow-2xl">
+        <button
+          type="button"
+          data-tab="tree"
+          class="nav-btn btn-storybook py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 bg-amber-400 text-slate-900 font-bold shadow"
+        >
+          <span class="text-lg leading-none">🌳</span>
+          <span class="text-xs">星際樹洞</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="jokes"
+          class="nav-btn btn-storybook py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-indigo-100/80 hover:text-white font-medium"
+        >
+          <span class="text-lg leading-none">😂</span>
+          <span class="text-xs">港式扭蛋</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="cosmos"
+          class="nav-btn btn-storybook py-2.5 px-2 flex flex-col items-center justify-center gap-0.5 text-indigo-100/80 hover:text-white font-medium"
+        >
+          <span class="text-lg leading-none">🪐</span>
+          <span class="text-xs">宇宙繪本</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. DATA REPOSITORIES (Traditional Chinese / Hong Kong Flavor)
+     * ============================================================================
+     */
+
+    // Quick mood prompts in case he doesn't know what to type
+    const QUICK_MOODS = [
+      "今日返工做到好攰，壓力有啲大，個腦好似停咗機咁...",
+      "最近有啲事唔係好順心，覺得自己好似做得唔夠好...",
+      "突然之間覺得有少少孤單，好多嘢收埋喺心入面唔知同邊個講。",
+      "對將來有啲迷惘同擔心，唔知自己揀嘅路啱唔啱。"
+    ];
+
+    // 50 Authentic Everyday Hong Kong Jokes / 爛Gag (Not tailored for sadness)
+    const HK_JOKES = [
+      { category: "#經典食字", emoji: "🦐", setup: "邊種海鮮最貼地？", punchline: "蝦！因為「蝦地（趴地）」！", reaction: "冷度指數：❄️❄️❄️" },
+      { category: "#水果之謎", emoji: "🥭", setup: "邊種水果最容易走失？", punchline: "芒果！因為佢係「盲」果！", reaction: "行街記得拖實佢呀！" },
+      { category: "#三國歷史", emoji: "⚔️", setup: "曹操嘅仔叫咩名？", punchline: "曹嘈（嘈嘈）！", reaction: "講嘢細聲啲呀喂～" },
+      { category: "#冇禮貌生果", emoji: "🍇", setup: "邊個生果最冇禮貌，成日指住人？", punchline: "提子！因為「提子（提止）你」！", reaction: "手指指唔禮貌㗎！" },
+      { category: "#好奇寶寶", emoji: "🦈", setup: "邊種魚最鍾意問問題？", punchline: "鯊魚！因為「啥（鯊）魚？」", reaction: "下？你話乜嘢魚話？" },
+      { category: "#植物冷知識", emoji: "🌺", setup: "乜嘢花最懶惰？", punchline: "蘭花！因為「懶（蘭）花」！", reaction: "星期一朝早嘅我都係蘭花。" },
+      { category: "#美食大國", emoji: "🍚", setup: "邊個國家嘅人最鍾意食飯？", punchline: "韓國！因為「飯（韓）國」！", reaction: "今晚食咗幾多碗飯？" },
+      { category: "#武林血案", emoji: "🥣", setup: "綠豆殺咗紅豆之後，會變成咩？", punchline: "紅豆沙（紅豆殺）！", reaction: "加多粒陳皮仲好味！" },
+      { category: "#英文字母", emoji: "🔤", setup: "邊個英文字母最鍾意講大話？", punchline: "E！因為「E（呃）人」！", reaction: "唔准呃我呀！" },
+      { category: "#明星食字", emoji: "🥬", setup: "邊個香港男歌手最鍾意食菜？", punchline: "黎明！因為「黎明（嚟命）食菜」！", reaction: "食多啲菜身體健康！" },
+      { category: "#動物界", emoji: "🐧", setup: "企鵝嘅肚皮係白色，背脊係黑色，咁佢最驚影咩相？", punchline: "彩色相！因為影極都係黑白相！", reaction: "點解咁都要驚呀哈哈！" },
+      { category: "#港鐵日常", emoji: "🚇", setup: "點解超人著緊身衣要去搭港鐵？", punchline: "因為「救人（九龍）要緊」！", reaction: "下一站：九龍塘！" },
+      { category: "#茶餐廳", emoji: "🍋", setup: "點解檸檬茶唔可以同咖啡做朋友？", punchline: "因為「檸」願一個人，都唔想「啡」常傷心！", reaction: "凍檸茶少甜走冰唔該！" },
+      { category: "#海洋冷知識", emoji: "🐙", setup: "八爪魚去買鞋，行入鞋舖第一句會講咩？", punchline: "「老闆，唔該拎四對一樣嘅！」", reaction: "買鞋買到破產！" },
+      { category: "#昆蟲世界", emoji: "🐜", setup: "螞蟻由高處跌落嚟，點解冇死到？", punchline: "因為佢「唔（蟻）死」！", reaction: "廣東話諧音博大精深！" },
+      { category: "#交通工具", emoji: "🚌", setup: "巴士、的士同小巴，邊架車最鍾意講嘢？", punchline: "小巴！因為「小巴（少八）卦」！", reaction: "有落唔該！" },
+      { category: "#超級英雄", emoji: "🕷️", setup: "蜘蛛俠同蝙蝠俠邊個有錢啲？", punchline: "蝙蝠俠！因為蜘蛛俠係「貧（爬）民」，蝙蝠俠係「富（蝠）豪」！", reaction: "好有道理喎！" },
+      { category: "#動物冷知識", emoji: "🦒", setup: "長頸鹿頸長，咁邊種動物隻手最長？", punchline: "猩猩！因為佢成日「伸（猩）手」！", reaction: "伸個懶腰先！" },
+      { category: "#點心拼盤", emoji: "🥟", setup: "燒賣同魚蛋打交，邊個會贏？", punchline: "魚蛋！因為魚蛋「彈起」咗，燒賣「賣」咗出去！", reaction: "我要十蚊魚蛋加辣！" },
+      { category: "#天空之城", emoji: "☁️", setup: "邊種雲最重？", punchline: "烏雲！因為「烏雲密佈（米布）」！", reaction: "出門記得帶遮！" },
+      { category: "#家庭倫理", emoji: "🥔", setup: "薯仔去打交，點解會變咗薯條？", punchline: "因為畀人「切」咗！", reaction: "麥當勞加大唔該！" },
+      { category: "#音樂教室", emoji: "🎹", setup: "鋼琴同結他邊個比較容易發嬲？", punchline: "結他！因為成日要「彈（談）判」同「拉弦（嫌）」！", reaction: "冷到要著羽絨！" },
+      { category: "#職場生存", emoji: "💼", setup: "點解返工唔可以食魚蛋？", punchline: "因為食魚蛋會「魚蛋（預定）炒魷魚」！", reaction: "食燒賣穩陣啲！" },
+      { category: "#文具店", emoji: "✏️", setup: "鉛筆同擦膠邊個記性好啲？", punchline: "鉛筆！因為擦膠成日「擦（失）憶」！", reaction: "咁鉛筆咪好記仇？" },
+      { category: "#野生動物", emoji: "🐻", setup: "白熊跳落一個充滿墨水嘅泳池，上水會變咩？", punchline: "變成一隻「好濕嘅熊」！", reaction: "估你唔到係正常答案呢！" },
+      { category: "#食物諧音", emoji: "🍞", setup: "咩麵包最鍾意講大話？", punchline: "法包！因為「法（發）up包」！", reaction: "新鮮出爐熱辣辣！" },
+      { category: "#海產市場", emoji: "🦀", setup: "螃蟹行路點解打橫行？", punchline: "因為佢「有鉗（錢）」所以任性！", reaction: "有鉗真係大晒㗎！" },
+      { category: "#體育運動", emoji: "🏀", setup: "打籃球最驚遇到邊個？", punchline: "陳奕迅！因為佢會唱「十年之前，我不認識你（罰球唔入）」！", reaction: "三分波射入！" },
+      { category: "#電器舖", emoji: "❄️", setup: "冷氣機同風扇邊個比較謙虛？", punchline: "風扇！因為佢成日「搖頭」話唔敢當！", reaction: "夏天全靠佢兩個！" },
+      { category: "#水果派對", emoji: "🍌", setup: "香蕉先生覺得好熱除咗件衫，結果點？", punchline: "後面隻蘋果行過就跣低咗！", reaction: "小心香蕉皮！" },
+      { category: "#古裝劇", emoji: "👑", setup: "皇帝個阿媽叫太后，咁太后個阿媽叫咩？", punchline: "太厚（太后）多一層！", reaction: "冬天著衫都要太厚！" },
+      { category: "#動物奇談", emoji: "🦓", setup: "斑馬去影證件相，點解影極都唔合格？", punchline: "因為佢著咗「間條衫」，背景唔夠純白！", reaction: "去影相要著素色衫呀！" },
+      { category: "#甜品時間", emoji: "🍨", setup: "雪糕同雪條邊個比較有禮貌？", punchline: "雪條！因為佢有「條（調）教」過！", reaction: "食杯雪糕降下溫先！" },
+      { category: "#太空冷知識", emoji: "👽", setup: "外星人降落香港，第一句學識嘅廣東話係咩？", punchline: "「唔該，借借！」", reaction: "旺角真係太多人啦！" },
+      { category: "#數字遊戲", emoji: "🔢", setup: "1 到 10 入面，邊個數字最懶？邊個最勤力？", punchline: "1 最懶，2 最勤力！因為「一不做，二不休」！", reaction: "呢個真係經典！" },
+      { category: "#昆蟲冷知識", emoji: "🐝", setup: "蜜蜂採蜜好辛苦，咁邊種蜂唔使做？", punchline: "謝霆鋒（蜂）！因為佢去咗煮餸！", reaction: "Chok 住嚟採蜜！" },
+      { category: "#飲品選擇", emoji: "🥛", setup: "牛奶同豆漿邊個跑得快啲？", punchline: "牛奶！因為「牛」快過「豆」！", reaction: "飲杯凍奶清醒下！" },
+      { category: "#地理常識", emoji: "🗺️", setup: "世界上邊個地方嘅人最鍾意訓覺？", punchline: "緬甸（眠殿）！", reaction: "聽個名都覺得好眼瞓！" },
+      { category: "#日常用品", emoji: "🪥", setup: "牙刷同牙膏邊個係男仔，邊個係女仔？", punchline: "牙刷係男仔，因為牙膏要「擠（姐）」出嚟！", reaction: "朝早刷牙記得擠牙膏！" },
+      { category: "#鳥類百科", emoji: "🦉", setup: "貓頭鷹最鍾意問咩問題？", punchline: "「Who？Who？（邊個呀？）」", reaction: "英文冷笑話都出動埋！" },
+      { category: "#中華料理", emoji: "🍜", setup: "公仔麵同伊麵邊個比較有錢？", punchline: "伊麵！因為「伊麵（億萬）」富翁！", reaction: "宵夜食碗公仔麵最正！" },
+      { category: "#天氣預報", emoji: "⚡", setup: "行雷閃電嘅時候，邊個最驚？", punchline: "避雷針！因為佢要「頂硬上」！", reaction: "多謝避雷針默默付出！" },
+      { category: "#動物運動會", emoji: "🐢", setup: "龜兔賽跑，點解今次烏龜贏咗？", punchline: "因為終點喺「水入面」！", reaction: "選對賽道好重要！" },
+      { category: "#零食時間", emoji: "🥔", setup: "薯片最驚邊個明星？", punchline: "劉德華！因為佢唱「給我一杯忘情水（淋濕晒）」！", reaction: "薯片淋咗就唔脆㗎喇！" },
+      { category: "#建築工程", emoji: "🧱", setup: "兩塊磚頭一齊行街，點解其中一塊突然唔見咗？", punchline: "因為畀人「砌」咗落幅牆度！", reaction: "好無厘頭但又有畫面！" },
+      { category: "#海洋生物", emoji: "🐳", setup: "鯨魚同海豚邊個比較鍾意讀書？", punchline: "海豚！因為佢成日「海豚（海讀）」書！", reaction: "知識就係力量！" },
+      { category: "#季節限定", emoji: "🍂", setup: "春夏秋冬四個季節，邊個季節最危險？", punchline: "秋天！因為「多事之秋」！", reaction: "秋天記得著多件衫！" },
+      { category: "#廚房秘密", emoji: "🍳", setup: "雞蛋去焗桑拿，出嚟會變咩？", punchline: "熟蛋（烚蛋）！", reaction: "加少少豉油仲好食！" },
+      { category: "#顏色世界", emoji: "🎨", setup: "紅色、黃色同藍色去賽跑，邊個包尾？", punchline: "藍色！因為「藍（難）行」！", reaction: "哈哈，呢個夠晒冷！" },
+      { category: "#壓軸爛Gag", emoji: "🪐", setup: "點解土星要有個光環？", punchline: "因為太陽系想同佢「求婚」，幫佢戴隻大戒指！", reaction: "恭喜你集齊壓軸宇宙爛 Gag！" }
+    ];
+
+    // 6 Real Astronomy & Space Exploration / Alien Lore Stories (No sadness theme)
+    const PLANET_STORIES = [
+      {
+        id: "voyager",
+        name: "暗淡藍點",
+        icon: "🛰️",
+        distance: "距離地球 60 億公里 · 1990 年真實檔案",
+        title: "旅行者 1 號與《暗淡藍點》",
+        chapter: "檔案 01",
+        alienAvatar: "🛸",
+        alienQuote: "「旅行者 1 號至今仍在星際空間飛行，機上載有寫給外星文明的《地球之聲》金唱片。」",
+        paragraphs: [
+          "1990 年 2 月 14 日，美國太空總署（NASA）嘅『旅行者 1 號（Voyager 1）』已經飛到距離地球 60 億公里之外、海王星軌道嘅邊緣。當時天文學家卡爾·薩根（Carl Sagan）提出一個大膽請求：叫探測器調轉鏡頭，影最後一張太陽系全家福。",
+          "喺傳返地球嘅相片入面，地球細到只係佔咗 0.12 個像素，懸浮喺一道太陽光束入面，望落就似一粒微不足道嘅藍色塵埃——薩根將佢命名為《暗淡藍點》（Pale Blue Dot）。",
+          "而家旅行者 1 號已經飛出咗太陽圈，進入真正嘅星際空間，成為人類史上飛得最遠嘅使者。佢身上仲帶住一塊鍍金銅質唱片，收錄咗 55 種語言嘅問候（包括廣東話嘅『各位好，祝各位平安健康開心』！），等待某日被外星智慧發現。"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <circle cx="35" cy="25" r="1.2" fill="#FFF"/>
+            <circle cx="215" cy="30" r="1.5" fill="#FFD166"/>
+            <circle cx="185" cy="115" r="1.2" fill="#FFF"/>
+            <circle cx="55" cy="105" r="1" fill="#93C5FD"/>
+            <!-- Sunbeam Diagonal Ray -->
+            <polygon points="150,0 195,0 135,140 90,140" fill="#FDE68A" fill-opacity="0.16"/>
+            <!-- Pale Blue Dot (Earth) -->
+            <circle cx="142" cy="70" r="3.2" fill="#38BDF8"/>
+            <circle cx="142" cy="70" r="7" fill="none" stroke="#7DD3FC" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <text x="153" y="73" fill="#BAE6FD" font-size="8" font-family="sans-serif">地球 (0.12 px)</text>
+            <!-- Voyager 1 Silhouette -->
+            <g transform="translate(46, 38) rotate(-18)">
+              <ellipse cx="20" cy="20" rx="14" ry="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+              <line x1="20" y1="20" x2="48" y2="34" stroke="#CBD5E1" stroke-width="1.5"/>
+              <line x1="20" y1="20" x2="6" y2="42" stroke="#FBBF24" stroke-width="1.2"/>
+              <circle cx="20" cy="18" r="2.5" fill="#F59E0B"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: "wowsignal",
+        name: "Wow! 訊號",
+        icon: "📡",
+        distance: "人馬座方向 · 1977 年 SETI 未解之謎",
+        title: "震驚天文界嘅 72 秒「Wow!」訊號",
+        chapter: "檔案 02",
+        alienAvatar: "👽",
+        alienQuote: "「訊號頻率精準落喺 1420 MHz 氫線波段——正正係科學家推測外星文明最常用嘅宇宙通用頻道！」",
+        paragraphs: [
+          "1977 年 8 月 15 日晚，美國俄亥俄州立大學嘅『大耳朵（Big Ear）』電波望遠鏡，突然接收到一段嚟自人馬座方向（球狀星團 M55 附近）、持續咗整整 72 秒嘅超強窄頻無線電訊號。",
+          "幾日之後，天文學家 Jerry Ehman 檢查電腦打印出嚟嘅數據紙帶時，見到代表訊號強度嘅代碼『6EQUJ5』竟然比宇宙背景噪音強咗足足 30 倍！佢震驚到即刻拎起紅筆圈住嗰組字，喺旁邊寫低一個大字：『Wow!』。",
+          "更神秘嘅係，訊號精準出現喺 1420.4056 MHz——呢個係宇宙中最豐富元素『中性氫』嘅自然共振頻率，物理學家早就預言如果外星高等文明想同宇宙打招呼，一定會用呢個頻道。雖然之後幾十年科學家多次重新掃描同一片天區，但嗰段神秘訊號就再冇出現過。"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <!-- Radio Dish -->
+            <path d="M40 112 Q65 82 90 112" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="65" y1="97" x2="65" y2="126" stroke="#CBD5E1" stroke-width="2.5"/>
+            <line x1="50" y1="126" x2="80" y2="126" stroke="#CBD5E1" stroke-width="2.5"/>
+            <line x1="65" y1="97" x2="78" y2="82" stroke="#FBBF24" stroke-width="1.5"/>
+            <!-- Incoming Signal Waves -->
+            <path d="M95 72 Q105 62 115 72" fill="none" stroke="#34D399" stroke-width="1.8"/>
+            <path d="M108 60 Q122 46 136 60" fill="none" stroke="#34D399" stroke-width="1.8" opacity="0.8"/>
+            <path d="M122 48 Q140 30 158 48" fill="none" stroke="#34D399" stroke-width="1.8" opacity="0.6"/>
+            <!-- Printout Badge with Red Circle -->
+            <rect x="155" y="42" width="84" height="54" rx="8" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="166" y="64" fill="#1E293B" font-size="11" font-family="monospace" font-weight="bold">6EQUJ5</text>
+            <ellipse cx="192" cy="60" rx="28" ry="11" fill="none" stroke="#EF4444" stroke-width="2"/>
+            <text x="174" y="84" fill="#EF4444" font-size="14" font-family="cursive" font-weight="bold">Wow!</text>
+          </svg>
+        `
+      },
+      {
+        id: "glassrain",
+        name: "玻璃雨行星",
+        icon: "💎",
+        distance: "狐狸座 · 距離地球 64.5 光年",
+        title: "下著橫向玻璃雨嘅藍色行星 HD 189733b",
+        chapter: "檔案 03",
+        alienAvatar: "🔭",
+        alienQuote: "「千祈唔好畀佢夢幻嘅深藍色外表呃到——呢度嘅風速係音速嘅 7 倍！」",
+        paragraphs: [
+          "用哈勃太空望遠鏡觀測，系外行星 HD 189733b 呈現出好似地球海洋咁迷人嘅深鈷藍色。但事實上，佢係一粒比木星仲大、緊貼住母恆星公轉嘅『熱木星』，表面溫度高達攝氏 1,000 度以上！",
+          "點解佢會係藍色？科學家分析光譜後發現，佢大氣層入面充滿咗大量矽酸鹽微粒（即係製造玻璃嘅主要成分）。喺極端高溫下，呢啲微粒會凝結成無數細小嘅熔融玻璃滴，將藍光散射出太空。",
+          "更誇張嘅係，呢粒星球上嘅風速高達每小時 8,700 公里（大約係音速嘅 7 倍）！所以喺 HD 189733b 上面，無數鋒利嘅玻璃雨並唔係垂直跌落嚟，而係以超音速水平橫掃成個星球。"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <defs>
+              <radialGradient id="cobaltPlanet" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="55%" stop-color="#1D4ED8"/>
+                <stop offset="100%" stop-color="#1E1B4B"/>
+              </radialGradient>
+            </defs>
+            <!-- Cobalt Blue Gas Giant -->
+            <circle cx="115" cy="70" r="46" fill="url(#cobaltPlanet)" stroke="#60A5FA" stroke-width="1.5"/>
+            <!-- High-speed Wind Bands -->
+            <path d="M74 56 Q115 48 156 56" stroke="#93C5FD" stroke-width="2.5" fill="none" opacity="0.65"/>
+            <path d="M70 72 Q115 64 160 72" stroke="#BAE6FD" stroke-width="3" fill="none" opacity="0.75"/>
+            <path d="M76 88 Q115 80 154 88" stroke="#60A5FA" stroke-width="2" fill="none" opacity="0.6"/>
+            <!-- Sideways Glass Rain Streaks -->
+            <line x1="168" y1="44" x2="215" y2="48" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="176" y1="62" x2="232" y2="67" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
+            <line x1="170" y1="80" x2="224" y2="85" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="162" y1="98" x2="208" y2="102" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: "titan",
+        name: "泰坦甲烷海",
+        icon: "🪐",
+        distance: "土星最大衛星 · 距離地球 12 億公里",
+        title: "土衛六泰坦：可以戴翼飛翔嘅橙色世界",
+        chapter: "檔案 04",
+        alienAvatar: "🚀",
+        alienQuote: "「除咗地球之外，泰坦係太陽系唯一表面穩定存在液體海洋同河流嘅星球！」",
+        paragraphs: [
+          "2005 年，歐洲太空總署嘅『惠更斯號』探測器穿越厚厚嘅橙色氮氣大氣層，成功降落喺土星最大嘅衛星——泰坦（Titan）表面，影低人類史上第一張外太陽系衛星地表相片。",
+          "泰坦表面溫度低至零下 179 度，所以呢度嘅岩石其實係堅硬如鐵嘅水冰，而喺峽谷同盆地流動嘅河水同海洋（例如最大嘅『克拉肯海 Kraken Mare』），全部都係液態甲烷同乙烷！",
+          "最有趣嘅物理現象係：泰坦大氣密度係地球嘅 1.45 倍，但重力卻只有月球咁細（地球嘅七分之一）。科學家計過，如果人類著住保暖太空衣去到泰坦，只要喺手臂綁對人造翅膀拍幾下，就可以好似雀仔咁輕鬆飛上天！"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <!-- Saturn in Background -->
+            <circle cx="195" cy="40" r="18" fill="#FDE68A" opacity="0.85"/>
+            <ellipse cx="195" cy="40" rx="34" ry="7" fill="none" stroke="#FBBF24" stroke-width="2" transform="rotate(-18 195 40)"/>
+            <!-- Titan Orange Atmosphere & Horizon -->
+            <path d="M0 95 Q130 75 260 95 L260 140 L0 140 Z" fill="#B45309"/>
+            <!-- Liquid Methane Lake -->
+            <ellipse cx="125" cy="114" rx="85" ry="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+            <path d="M75 114 Q115 110 155 114" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.7"/>
+            <!-- Huygens Probe Landing -->
+            <polygon points="88,76 108,76 103,86 93,86" fill="#E2E8F0" stroke="#F59E0B" stroke-width="1.2"/>
+            <path d="M84 62 Q98 48 112 62" fill="none" stroke="#FFFDF7" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </svg>
+        `
+      },
+      {
+        id: "oumuamua",
+        name: "星際訪客",
+        icon: "☄️",
+        distance: "2017 年闖入太陽系 · 編號 1I/ʻOumuamua",
+        title: "神秘星際雪茄：奧陌陌（ʻOumuamua）",
+        chapter: "檔案 05",
+        alienAvatar: "👾",
+        alienQuote: "「『ʻOumuamua』喺夏威夷語解作『第一位來自遠方嘅偵察兵』。」",
+        paragraphs: [
+          "2017 年 10 月，夏威夷泛星計畫望遠鏡發現一個奇怪天體正以每秒 87 公里嘅極高速度掠過太陽附近。計算軌道後天文學家大吃一驚：佢並唔屬於太陽系，而係人類觀測史上第一位來自其他恆星系嘅『星際訪客』！",
+          "奧陌陌嘅外形極度奇特，長寬比高達 6:1 至 10:1，好似一支巨大嘅紅色雪茄或者薄餅，一邊翻滾一邊飛行。更令科學家費解嘅係，佢喺離開太陽系時出現咗額外嘅『非引力加速』，但望遠鏡卻完全影唔到彗星應有嘅氣體噴流同彗尾。",
+          "哈佛大學天文系前主任 Avi Loeb 甚至發表論文提出假說，認為佢極薄嘅結構同光壓加速特徵，可能係外星文明遺留嘅『光帆（Light Sail）』探測器；而主流學界則推測佢可能係一塊由固態氮或氫組成嘅系外冰山。無論真相係邊個，佢已經靜悄悄飛向飛馬座深處。"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <circle cx="40" cy="30" r="1.5" fill="#FFF"/>
+            <circle cx="220" cy="28" r="1.5" fill="#FFD166"/>
+            <circle cx="205" cy="110" r="1.5" fill="#FFF"/>
+            <!-- Trajectory Curve -->
+            <path d="M25 115 Q130 55 235 28" fill="none" stroke="#F472B6" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <!-- Cigar/Pancake Shaped 'Oumuamua -->
+            <g transform="translate(132, 68) rotate(-26)">
+              <ellipse cx="0" cy="0" rx="44" ry="8" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.8"/>
+              <ellipse cx="-12" cy="-1" rx="16" ry="3" fill="#B91C1C" opacity="0.8"/>
+              <circle cx="18" cy="1" r="2.5" fill="#7F1D1D"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: "diamond",
+        name: "鑽石超級地球",
+        icon: "💍",
+        distance: "巨蟹座 · 距離地球 40 光年",
+        title: "價值連城嘅鑽石星球：巨蟹座 55 e",
+        chapter: "檔案 06",
+        alienAvatar: "🤖",
+        alienQuote: "「成粒星球三分之一嘅質量都係純鑽石——真正意義上嘅『宇宙級巨鑽』！」",
+        paragraphs: [
+          "喺距離地球 40 光年嘅巨蟹座方向，有一顆圍繞類太陽恆星公轉嘅『超級地球』——巨蟹座 55 e（55 Cancri e）。佢嘅半徑大約係地球嘅兩倍，但質量卻有地球嘅 8 倍咁重。",
+          "耶魯大學天文團隊研究佢嘅化學成分時發現，呢粒行星嘅碳含量極高，同地球以矽酸鹽同氧為主嘅結構完全唔同。喺星球內部高達攝氏 2,000 度同幾百萬倍大氣壓嘅環境下，大量碳元素被壓縮結晶成石墨同純淨鑽石！",
+          "科學家估計，巨蟹座 55 e 至少有三分之一嘅質量（相當於三個地球咁重）都係純鑽石。不過由於佢距離母恆星太近，公轉一圈只需 18 個鐘，表面可能覆蓋住熾熱嘅熔岩海，係一粒只可遠觀嘅宇宙奇觀。"
+        ],
+        svg: `
+          <svg viewBox="0 0 260 140" class="w-full h-full">
+            <!-- Sparkles -->
+            <path d="M72 36 L75 43 L82 46 L75 49 L72 56 L69 49 L62 46 L69 43 Z" fill="#FFD166"/>
+            <path d="M192 42 L194 47 L199 49 L194 51 L192 56 L190 51 L185 49 L190 47 Z" fill="#67E8F9"/>
+            <!-- Planet Cutaway Showing Diamond Core -->
+            <circle cx="130" cy="72" r="44" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+            <!-- Diamond Faceted Core -->
+            <polygon points="130,38 158,64 130,104 102,64" fill="#67E8F9" fill-opacity="0.85" stroke="#FFF" stroke-width="1.5"/>
+            <polygon points="130,38 144,64 130,104 116,64" fill="#BAE6FD" fill-opacity="0.7"/>
+            <line x1="102" y1="64" x2="158" y2="64" stroke="#FFF" stroke-width="1.2"/>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. STARFIELD & SHOOTING STARS BACKGROUND CANVAS
+     * ============================================================================
+     */
+    const starCanvas = document.getElementById('starfieldCanvas');
+    const starCtx = starCanvas.getContext('2d');
+    let stars = [];
+    let shootingStars = [];
+    let wishCount = 0;
+
+    function resizeCanvases() {
+      const container = document.getElementById('appContainer');
+      const w = container.clientWidth;
+      const h = window.innerHeight;
+
+      starCanvas.width = w;
+      starCanvas.height = h;
+
+      particleCanvas.width = w;
+      particleCanvas.height = h;
+
+      initStars();
+    }
+
+    function initStars() {
+      stars = [];
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 1.7 + 0.4,
+          alpha: Math.random(),
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          gold: Math.random() > 0.72
+        });
+      }
+    }
+
+    function spawnShootingStar(x, y) {
+      const startX = x !== undefined ? x : Math.random() * starCanvas.width * 0.8 + 40;
+      const startY = y !== undefined ? y : Math.random() * starCanvas.height * 0.35 + 20;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        len: Math.random() * 55 + 45,
+        speed: Math.random() * 6 + 7,
+        angle: Math.PI / 4 + (Math.random() * 0.2 - 0.1),
+        alpha: 1
+      });
+    }
+
+    function animateStarfield() {
+      starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+      // Draw twinkling stars
+      for (const s of stars) {
+        s.alpha += s.delta;
+        if (s.alpha >= 1 || s.alpha <= 0.15) s.delta = -s.delta;
+
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starCtx.fillStyle = s.gold
+          ? `rgba(255, 209, 102, ${s.alpha})`
+          : `rgba(241, 245, 249, ${s.alpha * 0.85})`;
+        starCtx.fill();
+      }
+
+      // Draw shooting stars
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        const tailX = ss.x - Math.cos(ss.angle) * ss.len;
+        const tailY = ss.y - Math.sin(ss.angle) * ss.len;
+
+        const grad = starCtx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 243, 176, ${ss.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 209, 102, 0)');
+
+        starCtx.beginPath();
+        starCtx.moveTo(ss.x, ss.y);
+        starCtx.lineTo(tailX, tailY);
+        starCtx.strokeStyle = grad;
+        starCtx.lineWidth = 2.2;
+        starCtx.lineCap = 'round';
+        starCtx.stroke();
+
+        ss.x += Math.cos(ss.angle) * ss.speed;
+        ss.y += Math.sin(ss.angle) * ss.speed;
+        ss.alpha -= 0.018;
+
+        if (ss.alpha <= 0) {
+          shootingStars.splice(i, 1);
+        }
+      }
+
+      // Occasional automatic shooting star
+      if (Math.random() < 0.004) {
+        spawnShootingStar();
+      }
+
+      requestAnimationFrame(animateStarfield);
+    }
+
+    // Tap background to spawn shooting star
+    document.getElementById('appContainer').addEventListener('click', (e) => {
+      // Only trigger if clicking empty background or header/card dark areas, not buttons/inputs
+      const tag = e.target.tagName.toLowerCase();
+      if (['button', 'textarea', 'input', 'span', 'svg', 'path'].includes(tag)) return;
+      const rect = starCanvas.getBoundingClientRect();
+      spawnShootingStar(e.clientX - rect.left, e.clientY - rect.top);
+      wishCount++;
+      document.getElementById('wishCounter').textContent = `流星：${wishCount} 顆`;
+      playSoftChime('G5');
+    });
+
+    /**
+     * ============================================================================
+     * 5. CONTEXT-AWARE TREE HOLE INTERACTION LOGIC
+     * ============================================================================
+     */
+    const worryInput = document.getElementById('worryInput');
+    const quickMoodBtn = document.getElementById('quickMoodBtn');
+    const submitWorryBtn = document.getElementById('submitWorryBtn');
+    const flyingPaper = document.getElementById('flyingPaper');
+    const flyingPaperText = document.getElementById('flyingPaperText');
+    const treeReplyCard = document.getElementById('treeReplyCard');
+    const userEchoText = document.getElementById('userEchoText');
+    const treeReplyText = document.getElementById('treeReplyText');
+    const anotherWorryBtn = document.getElementById('anotherWorryBtn');
+    const saveReplyBtn = document.getElementById('saveReplyBtn');
+    const saveReplyIcon = document.getElementById('saveReplyIcon');
+    const saveReplyText = document.getElementById('saveReplyText');
+    const savedLettersSection = document.getElementById('savedLettersSection');
+    const savedLettersList = document.getElementById('savedLettersList');
+    const savedCountBadge = document.getElementById('savedCountBadge');
+
+    let currentReplyData = null;
+    let savedLetters = [];
+
+    // Analyze his input text and craft a specific, empathetic Cantonese response
+    function generateEmpatheticTreeReply(rawText) {
+      const text = rawText.trim();
+
+      // Category detection rules (Work/Stress, Loneliness, Future/Anxiety, Self-doubt/Failure, Health/Tired, General)
+      const rules = [
+        {
+          keywords: ['返工', '工作', '老細', '上司', '同事', '加班', 'ot', 'OT', 'project', '壓力', '忙', '做唔晒', '公司'],
+          opener: "樹洞睇到你提到工作同壓力嘅事喇，真係辛苦你每日咁落力頂住。",
+          advice: "有時面對做唔完嘅嘢或者難搞嘅人，個腦真係會繃得好緊。但記住呀，工作只係生活嘅一部分，唔代表你嘅全部價值。收工之後就將煩惱留喺公司門口，今晚准許自己徹底放空，唔好再喺腦入面加班喇！",
+          closing: "你已經做得好專業、好盡力，喺我心目中你永遠係滿分。"
+        },
+        {
+          keywords: ['孤單', '寂寞', '冇人明', '唔明白', '一個人', '收埋', '講唔出口', '委屈'],
+          opener: "多謝你願意將呢份收埋喺心底嘅孤單同委屈講畀樹洞聽。",
+          advice: "有好多說話平時喺人面前要扮無事、要保持冷靜，其實一啲都唔容易。但你要記住，你絕對唔係孤零零一個喺宇宙飄浮——無論幾夜、無論你心情幾咁灰，只要你轉過頭，我都會喺度認真聽你講每一句。",
+          closing: "唔使再自己一個人硬撐喇，畀個大大力嘅擁抱你 🫂。"
+        },
+        {
+          keywords: ['迷惘', '將來', '未來', '擔心', '驚', '唔知點算', '前途', '選擇', '焦慮', '怕'],
+          opener: "樹洞收到你對未來嘅擔心同迷惘喇，呢種唔確定嘅感覺確實會令人好不安。",
+          advice: "其實就算係最叻嘅太空船，喺穿越星雲嘅時候都唔會即刻睇到終點，只要保持住引擎微光、一步一步向前行就夠喇。你唔需要今晚就諗通晒所有答案，畀多啲耐性同溫柔自己。",
+          closing: "無論前面條路點行，我都會陪住你一齊去闖。"
+        },
+        {
+          keywords: ['做錯', '失敗', '失望', '唔夠好', '冇用', '自責', '後悔', '衰咗', '搞砸'],
+          opener: "睇到你對自己咁嚴格、甚至有啲責怪自己，樹洞好想拍拍你嘅膊頭。",
+          advice: "人唔係機械人，總會有狀態唔好或者失手嘅時候。一件事做得唔夠完美，完全唔等於你唔夠好！你願意去嘗試、去承擔，本身已經好值得欣賞。將今次當成宇宙航行嘅一次小修正，唔好再用放大鏡捉自己錯處啦。",
+          closing: "喺我眼中，努力緊嘅你已經好耀眼喇。"
+        },
+        {
+          keywords: ['攰', '累', '眼瞓', '訓唔著', '失眠', '病', '痛', '唔舒服', '頭痛', '精神'],
+          opener: "睇嚟你嘅身體同精神電量都跌到落紅色警戒線喇！",
+          advice: "當個人太攰嘅時候，大腦好容易會將所有唔開心放大十倍。而家最緊要唔係去解決問題，而係好好照顧你自己——飲杯暖水、放低電話、早啲上床閉目養神，等身體慢慢叉返滿電。",
+          closing: "今晚咩都唔好諗住，安心交畀時間同睡眠去修復一切。"
+        }
+      ];
+
+      for (const rule of rules) {
+        if (rule.keywords.some((kw) => text.includes(kw))) {
+          return [rule.opener, rule.advice, rule.closing];
+        }
+      }
+
+      // Default personalized response that reflects his specific words back warmly
+      const shortSnippet = text.length > 26 ? text.slice(0, 26) + "..." : text;
+      return [
+        `樹洞已經將你講嘅「${shortSnippet}」一字一句咁好好接住，並將入面沉重嘅情緒化成輕煙吹散咗。`,
+        "生活有時總會突然拋啲難題過嚟，令心情變得沉甸甸。你唔需要逼自己即刻要樂觀起嚟，有情緒、會唔開心係好自然嘅事。重要嘅係，你肯講出嚟，已經係幫個心減輕咗一半重量。",
+        "無論發生咩事，都有我喺度做你嘅後盾。深呼吸一啖，今晚好好休息下啦 ❤️。"
+      ];
+    }
+
+    quickMoodBtn.addEventListener('click', () => {
+      const randomMood = QUICK_MOODS[Math.floor(Math.random() * QUICK_MOODS.length)];
+      worryInput.value = randomMood;
+      worryInput.focus();
+      playSoftChime('C5');
+    });
+
+    submitWorryBtn.addEventListener('click', () => {
+      const text = worryInput.value.trim();
+      if (!text) {
+        worryInput.classList.add('border-rose-400', 'bg-rose-50');
+        worryInput.placeholder = "隨便寫幾個字或者撳左邊「唔知點講好」都得㗎～";
+        setTimeout(() => {
+          worryInput.classList.remove('border-rose-400', 'bg-rose-50');
+        }, 1200);
+        return;
+      }
+
+      submitWorryBtn.disabled = true;
+
+      // Show flying paper animation toward the tree hollow
+      flyingPaperText.textContent = text;
+      flyingPaper.classList.remove('hidden', 'paper-flying');
+      void flyingPaper.offsetWidth;
+      flyingPaper.classList.add('paper-flying');
+
+      worryInput.value = '';
+      playSoftChime('A5');
+
+      const treeEl = document.getElementById('treeGraphicWrapper');
+      const containerRect = document.getElementById('appContainer').getBoundingClientRect();
+      const treeRect = treeEl.getBoundingClientRect();
+      const originX = (treeRect.left - containerRect.left) + treeRect.width / 2;
+      const originY = (treeRect.top - containerRect.top) + treeRect.height * 0.65;
+
+      // Trigger smoke & heart particle burst when paper reaches the tree
+      setTimeout(() => {
+        triggerTreeMagic(originX, originY);
+        spawnShootingStar();
+        playSoftChime('E6');
+      }, 650);
+
+      // Reveal tailored, context-aware feedback card
+      setTimeout(() => {
+        flyingPaper.classList.add('hidden');
+
+        const paragraphs = generateEmpatheticTreeReply(text);
+        userEchoText.textContent = text;
+        treeReplyText.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+        // Reset save state for this new letter
+        currentReplyData = {
+          worry: text,
+          reply: paragraphs.join(' '),
+          saved: false
+        };
+        saveReplyIcon.textContent = '🤍';
+        saveReplyText.textContent = '收藏呢封信';
+
+        treeReplyCard.classList.remove('hidden');
+        treeReplyCard.classList.remove('tab-panel');
+        void treeReplyCard.offsetWidth;
+        treeReplyCard.classList.add('tab-panel');
+
+        submitWorryBtn.disabled = false;
+      }, 1100);
+    });
+
+    saveReplyBtn.addEventListener('click', () => {
+      if (!currentReplyData || currentReplyData.saved) return;
+      currentReplyData.saved = true;
+      saveReplyIcon.textContent = '❤️';
+      saveReplyText.textContent = '已收藏';
+      playSoftChime('G5');
+
+      savedLetters.unshift({ ...currentReplyData });
+      renderSavedLetters();
+    });
+
+    function renderSavedLetters() {
+      if (savedLetters.length === 0) {
+        savedLettersSection.classList.add('hidden');
+        return;
+      }
+      savedLettersSection.classList.remove('hidden');
+      savedCountBadge.textContent = `${savedLetters.length} 封`;
+      savedLettersList.innerHTML = savedLetters
+        .map(
+          (item) => `
+          <div class="rounded-2xl bg-slate-900/75 border border-amber-300/25 p-3 text-xs space-y-1">
+            <div class="text-amber-300/90 font-bold">心事：「${item.worry}」</div>
+            <div class="text-indigo-100/85 leading-relaxed">${item.reply}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    anotherWorryBtn.addEventListener('click', () => {
+      worryInput.focus();
+      worryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    /**
+     * ============================================================================
+     * 6. HK JOKE GACHA LOGIC (50 Jokes + Non-Repeating Shuffle Deck)
+     * ============================================================================
+     */
+    let currentJokeIndex = 0;
+    let jokeDeck = [];
+    const unlockedJokes = new Set([0]);
+
+    const jokeCardContainer = document.getElementById('jokeCardContainer');
+    const jokeCategoryBadge = document.getElementById('jokeCategoryBadge');
+    const jokeNumberBadge = document.getElementById('jokeNumberBadge');
+    const jokeEmoji = document.getElementById('jokeEmoji');
+    const jokeSetup = document.getElementById('jokeSetup');
+    const revealPunchlineBtn = document.getElementById('revealPunchlineBtn');
+    const punchlineContent = document.getElementById('punchlineContent');
+    const jokePunchline = document.getElementById('jokePunchline');
+    const jokeReaction = document.getElementById('jokeReaction');
+    const drawJokeBtn = document.getElementById('drawJokeBtn');
+    const jokeProgressText = document.getElementById('jokeProgressText');
+    const jokeProgressBar = document.getElementById('jokeProgressBar');
+
+    function refillJokeDeck(excludeIdx) {
+      jokeDeck = Array.from({ length: HK_JOKES.length }, (_, i) => i).filter((i) => i !== excludeIdx);
+      for (let i = jokeDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [jokeDeck[i], jokeDeck[j]] = [jokeDeck[j], jokeDeck[i]];
+      }
+    }
+
+    function updateJokeProgress() {
+      const count = unlockedJokes.size;
+      const total = HK_JOKES.length;
+      const pct = Math.round((count / total) * 100);
+      jokeProgressText.textContent = `已解鎖 ${count} / ${total} 個`;
+      jokeProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderJoke(index) {
+      const joke = HK_JOKES[index];
+      const numStr = String(index + 1).padStart(2, '0');
+      jokeCategoryBadge.textContent = joke.category;
+      jokeNumberBadge.textContent = `扭蛋 #${numStr} / ${HK_JOKES.length}`;
+      jokeEmoji.textContent = joke.emoji;
+      jokeSetup.textContent = joke.setup;
+      jokePunchline.textContent = joke.punchline;
+      jokeReaction.textContent = joke.reaction;
+
+      unlockedJokes.add(index);
+      updateJokeProgress();
+
+      // Hide punchline initially so he can guess
+      revealPunchlineBtn.classList.remove('hidden');
+      punchlineContent.classList.add('hidden');
+    }
+
+    revealPunchlineBtn.addEventListener('click', () => {
+      revealPunchlineBtn.classList.add('hidden');
+      punchlineContent.classList.remove('hidden');
+      playSoftChime('G5');
+
+      const cardRect = jokeCardContainer.getBoundingClientRect();
+      const containerRect = document.getElementById('appContainer').getBoundingClientRect();
+      triggerTreeMagic(
+        (cardRect.left - containerRect.left) + cardRect.width / 2,
+        (cardRect.top - containerRect.top) + cardRect.height * 0.55
+      );
+    });
+
+    drawJokeBtn.addEventListener('click', () => {
+      jokeCardContainer.classList.remove('animate-shake');
+      void jokeCardContainer.offsetWidth;
+      jokeCardContainer.classList.add('animate-shake');
+
+      if (jokeDeck.length === 0) {
+        refillJokeDeck(currentJokeIndex);
+      }
+      currentJokeIndex = jokeDeck.pop();
+      renderJoke(currentJokeIndex);
+      playSoftChime('D5');
+    });
+
+    // Initialize shuffle deck & first joke
+    refillJokeDeck(0);
+    renderJoke(0);
+
+    /**
+     * ============================================================================
+     * 7. COSMOS & REAL ASTRONOMY / ALIEN LORE STORYBOOK LOGIC
+     * ============================================================================
+     */
+    const particleCanvas = document.getElementById('particleCanvas');
+    const pCtx = particleCanvas.getContext('2d');
+    let smokeParticles = [];
+    let heartParticles = [];
+
+    function triggerTreeMagic(originX, originY) {
+      // 1. Spawn rising wispy smoke puffs (煩惱變做煙)
+      for (let i = 0; i < 28; i++) {
+        smokeParticles.push({
+          x: originX + (Math.random() - 0.5) * 44,
+          y: originY + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(Math.random() * 1.8 + 1.0),
+          radius: Math.random() * 10 + 7,
+          alpha: 0.75,
+          grow: Math.random() * 0.25 + 0.12,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+
+      // 2. Spawn floating warm glowing hearts (變出心心)
+      const heartColors = ['#FF6B8B', '#FF8FA3', '#FFD166', '#F4A261', '#FF9EBB'];
+      for (let i = 0; i < 22; i++) {
+        heartParticles.push({
+          x: originX + (Math.random() - 0.5) * 50,
+          y: originY + (Math.random() - 0.5) * 24,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: -(Math.random() * 2.4 + 1.3),
+          size: Math.random() * 9 + 9,
+          alpha: 1,
+          color: heartColors[Math.floor(Math.random() * heartColors.length)],
+          sway: Math.random() * Math.PI * 2,
+          delay: Math.floor(Math.random() * 18) // Staggered emergence after smoke
+        });
+      }
+    }
+
+    function drawHeartShape(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      // Left curve
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+      // Right curve
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+      // Update & draw smoke particles
+      for (let i = smokeParticles.length - 1; i >= 0; i--) {
+        const p = smokeParticles[i];
+        p.wobble += 0.06;
+        p.x += p.vx + Math.sin(p.wobble) * 0.6;
+        p.y += p.vy;
+        p.radius += p.grow;
+        p.alpha -= 0.0085;
+
+        if (p.alpha <= 0) {
+          smokeParticles.splice(i, 1);
+          continue;
+        }
+
+        const grad = pCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.radius);
+        grad.addColorStop(0, `rgba(226, 232, 240, ${p.alpha})`);
+        grad.addColorStop(0.6, `rgba(148, 163, 184, ${p.alpha * 0.55})`);
+        grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        pCtx.fillStyle = grad;
+        pCtx.fill();
+      }
+
+      // Update & draw floating hearts
+      for (let i = heartParticles.length - 1; i >= 0; i--) {
+        const h = heartParticles[i];
+        if (h.delay > 0) {
+          h.delay--;
+          continue;
+        }
+        h.sway += 0.07;
+        h.x += h.vx + Math.sin(h.sway) * 0.75;
+        h.y += h.vy;
+        h.alpha -= 0.008;
+
+        if (h.alpha <= 0) {
+          heartParticles.splice(i, 1);
+          continue;
+        }
+
+        drawHeartShape(pCtx, h.x, h.y, h.size, h.color, h.alpha);
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    /**
+     * ============================================================================
+     * 4. GENTLE AMBIENT MUSIC BOX (Web Audio / Tone.js - No External URLs)
+     * ============================================================================
+     */
+    let musicPlaying = false;
+    let musicLoop = null;
+    let synth = null;
+
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+
+    function initAudio() {
+      if (synth) return;
+      synth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'sine' },
+        envelope: {
+          attack: 0.04,
+          decay: 0.6,
+          sustain: 0.1,
+          release: 1.8
+        },
+        volume: -14
+      }).toDestination();
+    }
+
+    function playSoftChime(note = 'E5') {
+      if (!musicPlaying || !synth) return;
+      try {
+        synth.triggerAttackRelease(note, '8n');
+      } catch (e) {}
+    }
+
+    musicToggleBtn.addEventListener('click', async () => {
+      try {
+        await Tone.start();
+        initAudio();
+
+        if (!musicPlaying) {
+          musicPlaying = true;
+          musicIcon.textContent = '🎶';
+          musicLabel.textContent = '播放中';
+          musicToggleBtn.classList.add('border-amber-300', 'bg-amber-400/20');
+
+          // Gentle lullaby arpeggio notes
+          const melody = ['C5', 'E5', 'G5', 'B5', 'A5', 'G5', 'E5', 'D5', 'F5', 'A5', 'G5', 'E5'];
+          let step = 0;
+
+          musicLoop = new Tone.Loop((time) => {
+            const note = melody[step % melody.length];
+            synth.triggerAttackRelease(note, '4n', time);
+            step++;
+          }, '2n').start(0);
+
+          Tone.Transport.bpm.value = 72;
+          Tone.Transport.start();
+        } else {
+          musicPlaying = false;
+          musicIcon.textContent = '🎵';
+          musicLabel.textContent = '音樂盒';
+          musicToggleBtn.classList.remove('border-amber-300', 'bg-amber-400/20');
+
+          if (musicLoop) {
+            musicLoop.stop();
+            musicLoop.dispose();
+            musicLoop = null;
+          }
+          Tone.Transport.stop();
+        }
+      } catch (err) {
+        console.warn('Audio init skipped:', err);
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 5. TREE HOLE INTERACTION LOGIC
+     * ============================================================================
+     */
+    const worryInput = document.getElementById('worryInput');
+    const quickMoodBtn = document.getElementById('quickMoodBtn');
+    const submitWorryBtn = document.getElementById('submitWorryBtn');
+    const flyingPaper = document.getElementById('flyingPaper');
+    const flyingPaperText = document.getElementById('flyingPaperText');
+    const treeReplyCard = document.getElementById('treeReplyCard');
+    const treeReplyText = document.getElementById('treeReplyText');
+    const anotherWorryBtn = document.getElementById('anotherWorryBtn');
+
+    let lastReplyIndex = -1;
+
+    quickMoodBtn.addEventListener('click', () => {
+      const randomMood = QUICK_MOODS[Math.floor(Math.random() * QUICK_MOODS.length)];
+      worryInput.value = randomMood;
+      worryInput.focus();
+      playSoftChime('C5');
+    });
+
+    submitWorryBtn.addEventListener('click', () => {
+      const text = worryInput.value.trim();
+      if (!text) {
+        // Gentle shake feedback on textarea instead of alert()
+        worryInput.classList.add('border-rose-400', 'bg-rose-50');
+        worryInput.placeholder = "隨便寫幾個字或者撳左邊「唔知點講好」都得㗎～";
+        setTimeout(() => {
+          worryInput.classList.remove('border-rose-400', 'bg-rose-50');
+        }, 1200);
+        return;
+      }
+
+      // Disable button briefly during animation
+      submitWorryBtn.disabled = true;
+
+      // Show flying paper animation toward the tree hollow
+      flyingPaperText.textContent = text;
+      flyingPaper.classList.remove('hidden', 'paper-flying');
+      void flyingPaper.offsetWidth; // trigger reflow
+      flyingPaper.classList.add('paper-flying');
+
+      // Clear input
+      worryInput.value = '';
+      playSoftChime('A5');
+
+      // Calculate tree hollow position relative to canvas
+      const treeEl = document.getElementById('treeGraphicWrapper');
+      const containerRect = document.getElementById('appContainer').getBoundingClientRect();
+      const treeRect = treeEl.getBoundingClientRect();
+      const originX = (treeRect.left - containerRect.left) + treeRect.width / 2;
+      const originY = (treeRect.top - containerRect.top) + treeRect.height * 0.65;
+
+      // Trigger smoke & heart particle burst when paper reaches the tree
+      setTimeout(() => {
+        triggerTreeMagic(originX, originY);
+        spawnShootingStar();
+        playSoftChime('E6');
+      }, 650);
+
+      // Reveal warm comforting feedback card
+      setTimeout(() => {
+        flyingPaper.classList.add('hidden');
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * TREE_REPLIES.length);
+        } while (idx === lastReplyIndex && TREE_REPLIES.length > 1);
+        lastReplyIndex = idx;
+
+        treeReplyText.textContent = TREE_REPLIES[idx];
+        treeReplyCard.classList.remove('hidden');
+        treeReplyCard.classList.remove('tab-panel');
+        void treeReplyCard.offsetWidth;
+        treeReplyCard.classList.add('tab-panel');
+
+        submitWorryBtn.disabled = false;
+      }, 1100);
+    });
+
+    anotherWorryBtn.addEventListener('click', () => {
+      treeReplyCard.classList.add('hidden');
+      worryInput.focus();
+    });
+
+    /**
+     * ============================================================================
+     * 6. HK JOKE GACHA LOGIC
+     * ============================================================================
+     */
+    let currentJokeIndex = 0;
+    const jokeCardContainer = document.getElementById('jokeCardContainer');
+    const jokeCategoryBadge = document.getElementById('jokeCategoryBadge');
+    const jokeNumberBadge = document.getElementById('jokeNumberBadge');
+    const jokeEmoji = document.getElementById('jokeEmoji');
+    const jokeSetup = document.getElementById('jokeSetup');
+    const revealPunchlineBtn = document.getElementById('revealPunchlineBtn');
+    const punchlineContent = document.getElementById('punchlineContent');
+    const jokePunchline = document.getElementById('jokePunchline');
+    const jokeReaction = document.getElementById('jokeReaction');
+    const drawJokeBtn = document.getElementById('drawJokeBtn');
+
+    function renderJoke(index) {
+      const joke = HK_JOKES[index];
+      jokeCategoryBadge.textContent = joke.category;
+      jokeNumberBadge.textContent = `第 ${index + 1} / ${HK_JOKES.length} 粒扭蛋`;
+      jokeEmoji.textContent = joke.emoji;
+      jokeSetup.textContent = joke.setup;
+      jokePunchline.textContent = joke.punchline;
+      jokeReaction.textContent = joke.reaction;
+
+      // Hide punchline initially so he can guess
+      revealPunchlineBtn.classList.remove('hidden');
+      punchlineContent.classList.add('hidden');
+    }
+
+    revealPunchlineBtn.addEventListener('click', () => {
+      revealPunchlineBtn.classList.add('hidden');
+      punchlineContent.classList.remove('hidden');
+      playSoftChime('G5');
+
+      // Mini heart burst around joke card
+      const cardRect = jokeCardContainer.getBoundingClientRect();
+      const containerRect = document.getElementById('appContainer').getBoundingClientRect();
+      triggerTreeMagic(
+        (cardRect.left - containerRect.left) + cardRect.width / 2,
+        (cardRect.top - containerRect.top) + cardRect.height * 0.55
+      );
+    });
+
+    drawJokeBtn.addEventListener('click', () => {
+      jokeCardContainer.classList.remove('animate-shake');
+      void jokeCardContainer.offsetWidth;
+      jokeCardContainer.classList.add('animate-shake');
+
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * HK_JOKES.length);
+      } while (nextIdx === currentJokeIndex && HK_JOKES.length > 1);
+
+      currentJokeIndex = nextIdx;
+      renderJoke(currentJokeIndex);
+      playSoftChime('D5');
+    });
+
+    // Initialize first joke
+    renderJoke(0);
+
+    /**
+     * ============================================================================
+     * 7. COSMOS & ALIEN STORYBOOK LOGIC
+     * ============================================================================
+     */
+    let currentPlanetIndex = 0;
+    const planetSelector = document.getElementById('planetSelector');
+    const planetDistance = document.getElementById('planetDistance');
+    const planetTitle = document.getElementById('planetTitle');
+    const planetTag = document.getElementById('planetTag');
+    const planetIllustration = document.getElementById('planetIllustration');
+    const planetStoryBody = document.getElementById('planetStoryBody');
+    const alienAvatar = document.getElementById('alienAvatar');
+    const alienQuote = document.getElementById('alienQuote');
+    const prevPlanetBtn = document.getElementById('prevPlanetBtn');
+    const nextPlanetBtn = document.getElementById('nextPlanetBtn');
+    const planetStoryCard = document.getElementById('planetStoryCard');
+
+    function renderPlanetSelector() {
+      planetSelector.innerHTML = '';
+      PLANET_STORIES.forEach((planet, idx) => {
+        const isActive = idx === currentPlanetIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-storybook flex-1 min-w-[74px] py-2 px-1.5 flex flex-col items-center gap-1 border transition-all ${
+          isActive
+            ? 'bg-amber-400/25 border-amber-300 text-amber-200 shadow-md scale-105'
+            : 'bg-slate-800/60 border-slate-700 text-indigo-200/70'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xl">${planet.icon}</span>
+          <span class="text-[11px] font-bold whitespace-nowrap">${planet.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentPlanetIndex = idx;
+          renderPlanetStory();
+          playSoftChime('E5');
+        });
+        planetSelector.appendChild(btn);
+      });
+    }
+
+    function renderPlanetStory() {
+      const p = PLANET_STORIES[currentPlanetIndex];
+      renderPlanetSelector();
+
+      planetDistance.textContent = p.distance;
+      planetTitle.textContent = p.title;
+      planetTag.textContent = p.chapter;
+      planetIllustration.innerHTML = p.svg;
+      alienAvatar.textContent = p.alienAvatar;
+      alienQuote.textContent = p.alienQuote;
+
+      planetStoryBody.innerHTML = p.paragraphs
+        .map((para) => `<p>${para}</p>`)
+        .join('');
+
+      planetStoryCard.classList.remove('tab-panel');
+      void planetStoryCard.offsetWidth;
+      planetStoryCard.classList.add('tab-panel');
+    }
+
+    prevPlanetBtn.addEventListener('click', () => {
+      currentPlanetIndex = (currentPlanetIndex - 1 + PLANET_STORIES.length) % PLANET_STORIES.length;
+      renderPlanetStory();
+      playSoftChime('C5');
+    });
+
+    nextPlanetBtn.addEventListener('click', () => {
+      currentPlanetIndex = (currentPlanetIndex + 1) % PLANET_STORIES.length;
+      renderPlanetStory();
+      playSoftChime('G5');
+    });
+
+    // Initialize first planet story
+    renderPlanetStory();
+
+    /**
+     * ============================================================================
+     * 8. BOTTOM TAB NAVIGATION
+     * ============================================================================
+     */
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const tabPanels = {
+      tree: document.getElementById('tab-tree'),
+      jokes: document.getElementById('tab-jokes'),
+      cosmos: document.getElementById('tab-cosmos')
+    };
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        // Update button styles
+        navButtons.forEach((b) => {
+          b.classList.remove('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow');
+          b.classList.add('text-indigo-100/80', 'font-medium');
+        });
+        btn.classList.remove('text-indigo-100/80', 'font-medium');
+        btn.classList.add('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow');
+
+        // Show selected panel
+        Object.entries(tabPanels).forEach(([key, panel]) => {
+          if (key === target) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        playSoftChime('F5');
+      });
+    });
+
+    /**
+     * ============================================================================
+     * 9. INITIALIZE ON WINDOW LOAD
+     * ============================================================================
+     */
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function () {
+      resizeCanvases();
+      animateStarfield();
+      animateParticles();
+      // Launch a welcoming shooting star after a brief moment
+      setTimeout(() => spawnShootingStar(), 700);
+    };
+  </script>
+</body>
+</html>
